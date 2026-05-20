@@ -1,0 +1,23 @@
+{
+  "name": "bwell-integration-module",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n remote,host -c cyan,magenta \"npm run dev -w packages/remote\" \"npm run dev -w packages/host\"",
+    "build": "npm run build -w packages/remote && npm run build -w packages/host",
+    "preview": "concurrently -n remote,host -c cyan,magenta \"npm run preview -w packages/remote\" \"npm run preview -w packages/host\"",
+    "lint": "oxlint packages/*/src",
+    "lint:fix": "oxlint --fix packages/*/src",
+    "typecheck": "tsc -b packages/remote packages/host"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "oxlint": "^0.16.0",
+    "typescript": "^5.7.2"
+  },
+  "dependencies": {
+    "@icanbwell/bwell-sdk-ts": "^2.0.0-beta.3"
+  }
+}

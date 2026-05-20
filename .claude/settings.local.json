@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(which node *)",
+      "Bash(npm --version)",
+      "Skill(update-config)",
+      "Skill(update-config:*)"
+    ]
+  },
+  "env": {
+    "PATH": "C:\\Program Files\\nodejs;${PATH}"
+  }
+}
